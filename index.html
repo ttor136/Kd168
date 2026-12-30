@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เมนูรวมเว็บ</title>
+<meta name="claude:search" content="หน้าเมนูภาษาไทย มีปุ่มสี่เหลี่ยมสี่ปุ่มเรียงแบบ 2x2 กดเพื่อเปิดเว็บภายนอก มีธีมอวกาศ ดาวกะพริบ ดาวตก ปุ่มเอียง 3 มิติ ประกายไฟ และเสียง">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* เปลี่ยนโทนสีตรงนี้ */
+:root{--bg:#070a24;--ink:#e8ecff;--c1:#1fb6a6;--c2:#6c4cf0;--c3:#2475e8;--c4:#e0569b;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{height:100%}
+body{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:16px;background:radial-gradient(ellipse at 20% 15%,#3a1c6e88,transparent 55%),radial-gradient(ellipse at 85% 85%,#0e5a7a88,transparent 55%),var(--bg);color:var(--ink);font-family:Kanit,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{z-index:5}
+h1{font-size:clamp(1.8rem,6vw,3rem);position:relative;text-shadow:0 0 18px #8fa8ff}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(92vw,72vh,620px);aspect-ratio:1;perspective:900px;position:relative}
+.tile{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#fff;background:radial-gradient(circle at 80% 15%,#fff4,transparent 25%),linear-gradient(150deg,var(--c),#10123a 120%);border:1px solid #fff5;
+transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .15s,box-shadow .3s,filter .3s;animation:in .7s cubic-bezier(.2,1.6,.4,1) backwards;text-shadow:0 2px 6px #0007}
+.tile:nth-child(1){border-radius:40px 6px 6px 6px}.tile:nth-child(2){border-radius:6px 40px 6px 6px}
+.tile:nth-child(3){border-radius:6px 6px 6px 40px}.tile:nth-child(4){border-radius:6px 6px 40px 6px}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx) var(--my),#fff8,transparent 45%);opacity:0;transition:opacity .2s}
+.tile::after{content:"";position:absolute;top:-50%;width:30%;height:200%;left:-60%;background:#fff5;transform:rotate(25deg)}
+.tile:hover,.tile:focus-visible{box-shadow:0 0 0 4px #fff,0 0 45px 8px var(--c);filter:saturate(1.3);z-index:2;outline:none}
+.tile:hover::before,.tile:focus-visible::before{opacity:1}
+.tile:hover::after,.tile:focus-visible::after{left:140%;transition:left .7s}
+.tile:hover .ico{animation:wig .6s infinite}
+.ico{font-size:clamp(2.8rem,12vw,5.5rem);position:relative;animation:bob 2.5s ease-in-out infinite}
+.name{font-size:clamp(1.1rem,4.5vw,1.8rem);font-weight:700;position:relative;text-align:center;padding:0 8px}
+.rip{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fffa;animation:rip .7s forwards;pointer-events:none}
+#snd{position:relative;font:inherit;padding:8px 18px;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+@keyframes in{from{opacity:0;transform:scale(.2) rotate(-25deg)}}
+@keyframes bob{50%{translate:0 -8px}}
+@keyframes wig{25%{rotate:-14deg}75%{rotate:14deg;scale:1.15}}
+@keyframes rip{to{scale:40;opacity:0}}
+.ufo{position:fixed;left:0;top:var(--t);font-size:var(--s);line-height:1;pointer-events:none;filter:drop-shadow(0 0 14px #7dffd4);animation:fly var(--d) linear var(--w) infinite}
+.ufo i{display:block;font-style:normal;position:relative;animation:hover 2.2s ease-in-out infinite}
+.ufo i::after{content:"";position:absolute;top:80%;left:0;width:100%;height:1.6em;background:linear-gradient(#7dffd477,transparent);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);animation:beam 1.4s ease-in-out infinite}
+@keyframes fly{from{translate:-25vw 0;scale:.8}25%{translate:25vw 8vh;scale:1.15}50%{translate:55vw -5vh;scale:.9}75%{translate:80vw 10vh;scale:1.2}to{translate:125vw 0;scale:.8}}
+@keyframes hover{50%{translate:0 -18px;rotate:8deg}}
+@keyframes beam{50%{opacity:.15}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="ufo" aria-hidden="true" style="--t:8%;--s:4.5rem;--d:14s;--w:0s"><i>🛸</i></div>
+<div class="ufo" aria-hidden="true" style="--t:45%;--s:3rem;--d:20s;--w:-7s"><i>🛸</i></div>
+<div class="ufo" aria-hidden="true" style="--t:76%;--s:3.8rem;--d:17s;--w:-12s"><i>🛸</i></div><canvas id="fx"></canvas>
+<h1 style="text-align:center">หจก. ทีที.เกษตรออนไลน์</h1>
+<nav id="grid"></nav>
+<p id="msg" role="status" style="position:relative;min-height:1.5em"></p>
+<button id="snd" type="button">🔊 เสียง: เปิด</button>
+<script>
+/* ===== แก้ชื่อปุ่ม ไอคอน และลิงก์ตรงนี้ ===== */
+const MENU=[
+ {name:"Profit and Loss",icon:"📊",url:"profit.html"},
+ {name:"Order",icon:"📦",url:"order.html"},
+ {name:"Employee",icon:"👷",url:"Employee.html"},
+ {name:"Receipt",icon:"🧾",url:"Receipt.html"}
+];
+const $=id=>document.getElementById(id), calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let sound=true, ac;
+function beep(f){if(!sound)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.setValueAtTime(f,ac.currentTime);o.frequency.exponentialRampToValueAtTime(f*2,ac.currentTime+.12);g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.18);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.2)}catch(e){}}
+$("snd").onclick=e=>{sound=!sound;e.target.textContent=sound?"🔊 เสียง: เปิด":"🔇 เสียง: ปิด"};
+
+const css=i=>getComputedStyle(document.documentElement).getPropertyValue("--c"+(i%4+1));
+let parts=[];
+function burst(x,y,n,speed){if(calm)return;for(let i=0;i<n;i++){const a=Math.random()*7,s=Math.random()*speed+1;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,r:Math.random()*5+2,c:css(i)})}}
+
+MENU.forEach((m,i)=>{
+ const a=document.createElement("a");
+ a.className="tile";a.href=m.url||"#";if(m.url){a.target="_blank";a.rel="noopener"}
+ a.style.setProperty("--c",`var(--c${i+1})`);a.style.animationDelay=i*.12+"s";
+ a.innerHTML=`<span class="ico" aria-hidden="true">${m.icon}</span><span class="name">${m.name}</span>`;
+ a.onpointermove=e=>{if(calm)return;const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  a.style.setProperty("--mx",x*100+"%");a.style.setProperty("--my",y*100+"%");
+  a.style.setProperty("--ry",(x-.5)*22+"deg");a.style.setProperty("--rx",(.5-y)*22+"deg")};
+ a.onpointerleave=()=>{a.style.setProperty("--rx","0deg");a.style.setProperty("--ry","0deg")};
+ a.onpointerenter=()=>beep(300+i*90);
+ a.onclick=e=>{if(!m.url){e.preventDefault();$("msg").textContent=m.name+" ยังไม่ได้ใส่ลิงก์"}const r=a.getBoundingClientRect(),x=e.clientX||r.left+r.width/2,y=e.clientY||r.top+r.height/2;
+  const s=document.createElement("span");s.className="rip";s.style.left=x-r.left+"px";s.style.top=y-r.top+"px";a.append(s);setTimeout(()=>s.remove(),700);
+  burst(x,y,90,9);beep(520+i*110);navigator.vibrate?.(40)};
+ $("grid").append(a);
+});
+
+const bg=$("bg"),fx=$("fx"),b=bg.getContext("2d"),f=fx.getContext("2d");
+let W,H,stars;
+function size(){W=bg.width=fx.width=innerWidth;H=bg.height=fx.height=innerHeight;stars=Array.from({length:220},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.3,v:Math.random()*.5+.05,t:Math.random()*7}))}
+addEventListener("resize",size);size();
+let shot=null;
+addEventListener("pointermove",e=>{if(Math.random()<.5)burst(e.clientX,e.clientY,1,1.5)});
+addEventListener("pointerdown",e=>{if(!e.target.closest("a,button"))burst(e.clientX,e.clientY,40,6)});
+function loop(){
+ b.clearRect(0,0,W,H);f.clearRect(0,0,W,H);
+
+ b.fillStyle="#fff";
+ for(const s of stars){if(!calm){s.y+=s.v;s.t+=.04;if(s.y>H)s.y=0}b.globalAlpha=.55+Math.sin(s.t)*.45;b.beginPath();b.arc(s.x,s.y,s.r,0,7);b.fill()}
+ if(!calm&&!shot&&Math.random()<.012)shot={x:Math.random()*W,y:Math.random()*H*.5,l:1};
+ if(shot){shot.x+=11;shot.y+=5;shot.l-=.018;b.globalAlpha=Math.max(shot.l,0);b.strokeStyle="#cfe0ff";b.lineWidth=2;b.beginPath();b.moveTo(shot.x,shot.y);b.lineTo(shot.x-90,shot.y-41);b.stroke();if(shot.l<=0)shot=null}
+ parts=parts.filter(p=>(p.life-=.02)>0);
+ for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;f.globalAlpha=p.life;f.fillStyle=p.c;f.beginPath();f.arc(p.x,p.y,p.r*p.life,0,7);f.fill()}
+ requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
